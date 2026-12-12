@@ -96,3 +96,18 @@ th, td {
   vertical-align: top;
   overflow-wrap: normal;
 }
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 144px;
+}
+
+nav.container {
+  position: sticky;
+  top: 144px;
+  z-index: 1;
+  padding-bottom: 12px;
+  background: var(--background);
+}
