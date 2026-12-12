@@ -1,7 +1,31 @@
 :root {
-  --green: #5f9267;
+  color-scheme: light dark;
+
+  --header: #5f9267;
   --background: #efe8e3;
   --text: #333333;
+  --title: #5f9267;
+  --link: #3f6e48;
+  --button: #ffffff;
+  --button-border: #c4c4c4;
+  --button-active: #5f9267;
+  --table-border: #c9bfb8;
+  --image-brightness: 1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --header: #38503a;
+    --background: #1b1917;
+    --text: #f0efed;
+    --title: #79a97b;
+    --link: #93c496;
+    --button: transparent;
+    --button-border: #e5e5e5;
+    --button-active: #5f8a62;
+    --table-border: #4a4541;
+    --image-brightness: 0.75;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -17,7 +41,7 @@ body {
 .container { max-width: 720px; margin: 0 auto; padding: 0 20px; }
 
 header {
-  background: linear-gradient(var(--green) 65%, var(--background));
+  background: linear-gradient(var(--header) 65%, var(--background));
   padding: 28px 0 44px;
 }
 
@@ -28,7 +52,10 @@ header .container {
   min-height: 72px;
 }
 
-header img { height: 72px; }
+header img {
+  height: 72px;
+  filter: brightness(var(--image-brightness));
+}
 
 .logo { color: #fff; font: 40px "Lilita One", sans-serif; }
 
@@ -37,9 +64,9 @@ nav { display: flex; gap: 10px; }
 nav a {
   flex: 1;
   padding: 12px 4px;
-  border: 1px solid #c4c4c4;
+  border: 1px solid var(--button-border);
   border-radius: 999px;
-  background: #fff;
+  background: var(--button);
   color: var(--text);
   font-size: 15px;
   text-align: center;
@@ -47,25 +74,25 @@ nav a {
 }
 
 nav a.active {
-  background: var(--green);
-  border-color: var(--green);
+  background: var(--button-active);
+  border-color: var(--button-active);
   color: #fff;
   font-weight: 600;
 }
 
 main { padding-top: 20px; padding-bottom: 48px; }
 
-h1, h2 { color: var(--green); line-height: 1.25; }
+h1, h2 { color: var(--title); line-height: 1.25; }
 h1 { font-size: 32px; }
 h2 { font-size: 24px; margin-top: 36px; }
 h3 { font-size: 18px; margin: 24px 0 6px; }
 
-a { color: #3f6e48; }
+a { color: var(--link); }
 
 table { width: 100%; border-collapse: collapse; font-size: 15px; }
 
 th, td {
-  border: 1px solid #c9bfb8;
+  border: 1px solid var(--table-border);
   padding: 10px;
   text-align: left;
   vertical-align: top;
