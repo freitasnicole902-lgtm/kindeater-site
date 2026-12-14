@@ -57,6 +57,18 @@ header img {
 
 .logo { color: #fff; font: 40px "Lilita One", sans-serif; }
 
+.lang {
+  margin-left: auto;
+  margin-right: 16px;
+  padding: 6px 14px;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
 nav { display: flex; gap: 10px; }
 
 nav a {
